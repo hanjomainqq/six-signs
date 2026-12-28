@@ -10,12 +10,13 @@
     <meta name="description" content="Make hand signs at your camera, chain them together and release fire, lightning or a crowd of yourselves." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c1a'/%3E%3Cpath d='M12 24V7M19 24V7' stroke='%23ff7a2f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
     <title>Six Signs</title>
-    <meta name="claude:search" content="A hand-sign action game played through the front camera. Chain one-handed signs such as fist, horns and circle to release a fireball, lightning or copies of yourself over your own live picture. Has a practice mode, a 60-second trial against flying masks and saved clips. Dark, with bold orange, blue and green effects. Similar to ninja hand signs or a magic spell game." />
-    <script type="module" crossorigin src="./assets/index-DXPnvW9O.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B9meAIfp.css">
+    <meta name="claude:search" content="A hand-sign action game played through the front camera. Make signs such as fist, horns and circle to attack, and chain them to release a fireball, lightning or copies of yourself. The camera fills one half of the screen and an arena of walking masks fills the other, with waves, upgrades, a boss and two-handed ultimates. Also has practice, a 60-second trial and saved clips. Dark, with bold orange, blue and green effects. Similar to ninja hand signs or a magic spell game." />
+    <script type="module" crossorigin src="./assets/index-57PWeZWZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-vsiTemKD.css">
   </head>
   <body data-screen="title">
     <canvas id="stage" aria-hidden="true"></canvas>
+    <canvas id="arena" aria-hidden="true"></canvas>
     <video id="video" playsinline muted aria-hidden="true"></video>
     <div id="pop" aria-hidden="true"></div>
 
@@ -23,8 +24,9 @@
       <div id="hero" aria-hidden="true"></div>
       <h1>Six<br />Signs</h1>
       <p>Chain hand signs. Release something enormous.</p>
-      <button id="go-train">Learn the signs</button>
-      <button id="go-trial" class="quiet">60-second trial</button>
+      <button id="go-survive">Survive the horde</button>
+      <button id="go-train" class="quiet">Learn the signs</button>
+      <div class="pair"><button id="go-trial" class="small">60-second trial</button><button id="go-setup" class="small">Teach it your hand</button></div>
       <p id="error" role="alert"></p>
       <p class="fine">Uses your front camera. Video never leaves this device.</p>
     </section>
@@ -47,8 +49,15 @@
         <p id="name"></p>
         <div id="chain"></div>
         <p id="hint"></p>
-        <div id="tools"><button id="save-now" class="small" hidden>Save fastest cast</button><button id="to-trial" class="small">Start the trial</button></div>
+        <div id="strip"></div>
+        <div id="tools"><button id="skip" class="small" hidden>Skip this one</button><button id="save-now" class="small" hidden>Save fastest cast</button><button id="to-trial" class="small">Start the trial</button></div>
       </footer>
+    </section>
+
+    <section id="field">
+      <header><span id="hearts" role="img"></span><span id="wave"></span><span id="kills"></span></header>
+      <p id="call" role="status"></p>
+      <div id="picks" hidden></div>
     </section>
 
     <section id="over">

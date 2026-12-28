@@ -1,6 +1,7 @@
 # Six Signs
 
 Chain hand signs at your camera and release fire, lightning or a crowd of yourselves.
+Survive waves of walking masks, or practise the signs first.
 
 Play: https://hanjomainqq.github.io/six-signs/
 
