@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- The hand tracker tries to send usage logs to Google. This stops any request leaving this site. -->
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob:" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b0c1a" />
+    <meta name="description" content="Make hand signs at your camera, chain them together and release fire, lightning or a crowd of yourselves." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c1a'/%3E%3Cpath d='M12 24V7M19 24V7' stroke='%23ff7a2f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Six Signs</title>
+    <meta name="claude:search" content="A hand-sign action game played through the front camera. Chain one-handed signs such as fist, horns and circle to release a fireball, lightning or copies of yourself over your own live picture. Has a practice mode, a 60-second trial against flying masks and saved clips. Dark, with bold orange, blue and green effects. Similar to ninja hand signs or a magic spell game." />
+    <script type="module" crossorigin src="./assets/index-DXPnvW9O.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B9meAIfp.css">
+  </head>
+  <body data-screen="title">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <video id="video" playsinline muted aria-hidden="true"></video>
+    <div id="pop" aria-hidden="true"></div>
+
+    <section id="title">
+      <div id="hero" aria-hidden="true"></div>
+      <h1>Six<br />Signs</h1>
+      <p>Chain hand signs. Release something enormous.</p>
+      <button id="go-train">Learn the signs</button>
+      <button id="go-trial" class="quiet">60-second trial</button>
+      <p id="error" role="alert"></p>
+      <p class="fine">Uses your front camera. Video never leaves this device.</p>
+    </section>
+
+    <section id="loading">
+      <div id="loading-hand" aria-hidden="true"></div>
+      <p id="loading-text" role="status">Starting your camera…</p>
+      <p class="fine">Hold your phone in one hand. Raise the other beside your face, palm toward the screen.</p>
+    </section>
+
+    <section id="play">
+      <header>
+        <button id="back" class="small" aria-label="Back to the start">Back</button>
+        <div id="techs" role="group" aria-label="Technique"></div>
+        <output id="clock"></output>
+        <output id="count"></output>
+      </header>
+      <p id="big" role="status"></p>
+      <footer>
+        <p id="name"></p>
+        <div id="chain"></div>
+        <p id="hint"></p>
+        <div id="tools"><button id="save-now" class="small" hidden>Save fastest cast</button><button id="to-trial" class="small">Start the trial</button></div>
+      </footer>
+    </section>
+
+    <section id="over">
+      <video id="replay" playsinline muted loop hidden></video>
+      <p id="score"></p>
+      <p id="score-note"></p>
+      <button id="again">Go again</button>
+      <button id="save" class="quiet" hidden>Save fastest cast</button>
+      <button id="train-more" class="quiet">Practise</button>
+    </section>
+  </body>
+</html>
