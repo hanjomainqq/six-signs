@@ -11,8 +11,8 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c1a'/%3E%3Cpath d='M12 24V7M19 24V7' stroke='%23ff7a2f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
     <title>Six Signs</title>
     <meta name="claude:search" content="A hand-sign action game played through the front camera. Make signs such as fist, horns and circle to attack, and chain them to release a fireball, lightning or copies of yourself. The camera fills one half of the screen and an arena of walking masks fills the other, with waves, upgrades, a boss and two-handed ultimates. Also has practice, a 60-second trial and saved clips. Dark, with bold orange, blue and green effects. Similar to ninja hand signs or a magic spell game." />
-    <script type="module" crossorigin src="./assets/index-Cbt1vXO4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-COSuCXl3.css">
+    <script type="module" crossorigin src="./assets/index-D_1HIdax.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BNaMjiqm.css">
   </head>
   <body data-screen="title">
     <canvas id="stage" aria-hidden="true"></canvas>
@@ -35,7 +35,8 @@
     </section>
 
     <section id="camp">
-      <header><button id="camp-back" class="small">Back</button><div id="nights"><button id="night-less" class="small" aria-label="Easier night">‹</button><b id="night"></b><button id="night-more" class="small" aria-label="Harder night">›</button></div></header>
+      <header><button id="camp-back" class="small">Back</button><output id="purse" class="gold"></output><div id="nights"><button id="night-less" class="small" aria-label="Easier night">‹</button><b id="night"></b><button id="night-more" class="small" aria-label="Harder night">›</button></div></header>
+      <div id="tabs" role="group" aria-label="Gear or upgrades"><button id="tab-gear" class="small">Gear</button><button id="tab-shop" class="small">Upgrades</button></div>
       <div id="worn" role="group" aria-label="What you're wearing"></div>
       <div id="bag"></div>
       <button id="go-blades">Start the night</button>
@@ -60,16 +61,16 @@
         <div id="chain"></div>
         <p id="hint"></p>
         <div id="strip"></div>
-        <div id="moves"></div>
         <div id="tools"><button id="skip" class="small" hidden>Skip this one</button><button id="save-now" class="small" hidden>Save fastest cast</button><button id="to-trial" class="small">Start the trial</button></div>
       </footer>
     </section>
 
     <section id="field">
-      <header><span id="power" role="img"><i></i><b>Beam</b></span><span id="hearts" role="img"></span><span id="wave"></span><span id="kills"></span></header>
+      <header><span id="hearts" role="img"></span><span id="gold" class="gold"></span><span id="wave"></span><span id="kills"></span></header>
+      <p id="combo"><b></b><i></i></p>
       <p id="call" role="status"></p>
       <div id="picks" hidden></div>
-      <div id="kit"><div id="slots"></div><div id="xp"><i></i><b></b></div></div>
+      <div id="kit"><p id="tip"></p><div id="belt"><div id="slots"></div><div id="moves"></div></div><div id="xp"><i></i><b></b></div></div>
     </section>
 
     <section id="over">
@@ -77,7 +78,7 @@
       <p id="score"></p>
       <p id="score-note"></p>
       <button id="again">Go again</button>
-      <button id="to-camp" class="quiet">Change gear</button>
+      <button id="to-camp" class="quiet">Gear and upgrades</button>
       <button id="save" class="quiet" hidden>Save fastest cast</button>
       <button id="train-more" class="quiet">Practise</button>
     </section>
