@@ -1,8 +1,8 @@
 # Six Signs
 
-Chain hand signs at your camera and release fire, lightning or a crowd of yourselves.
-Survive waves of walking masks, or practise the signs first.
-In Blade, lightning, fire, your hands are swords and wands: fight zombies night after night, level up, collect gear and spend gold on upgrades.
+Fight zombies with your bare hands, through your front camera.
+Slash with a flat hand, pour lightning from two fingers, throw fireballs from your palm, and snap your fingers to fire a beam.
+Survive each night, pick skills, collect gear and spend gold on upgrades.
 
 Play: https://hanjomainqq.github.io/six-signs/
 

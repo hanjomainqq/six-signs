@@ -7,12 +7,12 @@
     <meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob:" />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#0b0c1a" />
-    <meta name="description" content="Make hand signs at your camera, chain them together and release fire, lightning or a crowd of yourselves." />
+    <meta name="description" content="Fight zombies with your bare hands. Your camera turns them into swords, lightning and fireballs." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c1a'/%3E%3Cpath d='M12 24V7M19 24V7' stroke='%23ff7a2f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
     <title>Six Signs</title>
-    <meta name="claude:search" content="A hand-sign action game played through the front camera. Make signs such as fist, horns and circle to attack, and chain them to release a fireball, lightning or copies of yourself. The camera fills one half of the screen and an arena of walking masks fills the other, with waves, upgrades, a boss and two-handed ultimates. Also has practice, a 60-second trial and saved clips. Dark, with bold orange, blue and green effects. Similar to ninja hand signs or a magic spell game." />
-    <script type="module" crossorigin src="./assets/index-D_1HIdax.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BNaMjiqm.css">
+    <meta name="claude:search" content="A zombie survival game played with your hands through the front camera. A flat hand slashes, two fingers pour lightning, a palm throws fireballs, and a finger snap releases a beam. Six waves a night, a boss, skills, gear and permanent upgrades bought with gold, plus a short practice of each move." />
+    <script type="module" crossorigin src="./assets/index-BWoXNWek.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BhvMPOXY.css">
   </head>
   <body data-screen="title">
     <canvas id="stage" aria-hidden="true"></canvas>
@@ -25,11 +25,9 @@
     <section id="title">
       <div id="hero" aria-hidden="true"></div>
       <h1>Six<br />Signs</h1>
-      <p>Chain hand signs. Release something enormous.</p>
-      <button id="go-camp">Blade, lightning, fire</button>
-      <button id="go-survive" class="quiet">Survive the horde</button>
-      <button id="go-train" class="quiet">Learn the signs</button>
-      <div class="pair"><button id="go-trial" class="small">60-second trial</button><button id="go-setup" class="small">Teach it your hand</button></div>
+      <p>Fight zombies with your bare hands.</p>
+      <button id="go-play">Play</button>
+      <button id="go-learn" class="quiet">Learn the signs</button>
       <p id="error" role="alert"></p>
       <p class="fine">Uses your front camera. Video never leaves this device.</p>
     </section>
@@ -44,8 +42,10 @@
 
     <section id="loading">
       <div id="loading-hand" aria-hidden="true"></div>
-      <p id="loading-text" role="status">Starting your camera…</p>
-      <p class="fine">Hold your phone in one hand. Raise the other beside your face, palm toward the screen.</p>
+      <p id="loading-text" role="status">Allow your camera to start</p>
+      <div id="loading-bar" aria-hidden="true"></div>
+      <p class="fine">Prop your phone or laptop up and stand back, so the camera can see both hands.</p>
+      <button id="loading-back" class="small">Back</button>
     </section>
 
     <section id="play">
@@ -61,13 +61,14 @@
         <div id="chain"></div>
         <p id="hint"></p>
         <div id="strip"></div>
-        <div id="tools"><button id="skip" class="small" hidden>Skip this one</button><button id="save-now" class="small" hidden>Save fastest cast</button><button id="to-trial" class="small">Start the trial</button></div>
+        <div id="tools"><button id="skip" class="small" hidden>Skip this one</button><button id="save-now" class="small" hidden>Save fastest cast</button></div>
       </footer>
     </section>
 
     <section id="field">
       <header><span id="hearts" role="img"></span><span id="gold" class="gold"></span><span id="wave"></span><span id="kills"></span></header>
       <p id="combo"><b></b><i></i></p>
+      <div id="coach"><div id="coach-icon" aria-hidden="true"></div><div role="status"><b id="coach-title"></b><p id="coach-text"></p></div><div id="coach-dots" aria-hidden="true"></div><button id="coach-skip" class="small">Skip</button></div>
       <p id="call" role="status"></p>
       <div id="picks" hidden></div>
       <div id="kit"><p id="tip"></p><div id="belt"><div id="slots"></div><div id="moves"></div></div><div id="xp"><i></i><b></b></div></div>
@@ -80,7 +81,6 @@
       <button id="again">Go again</button>
       <button id="to-camp" class="quiet">Gear and upgrades</button>
       <button id="save" class="quiet" hidden>Save fastest cast</button>
-      <button id="train-more" class="quiet">Practise</button>
     </section>
   </body>
 </html>
