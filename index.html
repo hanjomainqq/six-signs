@@ -10,9 +10,9 @@
     <meta name="description" content="Fight zombies with your bare hands. Your camera turns them into swords, lightning and fireballs." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c1a'/%3E%3Cpath d='M12 24V7M19 24V7' stroke='%23ff7a2f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
     <title>Six Signs</title>
-    <meta name="claude:search" content="A zombie survival game played with your hands through the front camera. A flat hand slashes, two fingers pour lightning, a palm throws fireballs, and a finger snap releases a beam. Six waves a night, a boss, skills, gear and permanent upgrades bought with gold, plus a short practice of each move." />
-    <script type="module" crossorigin src="./assets/index-BO_1nvEn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BhvMPOXY.css">
+    <meta name="claude:search" content="A zombie survival game played with your hands through the front camera. A flat hand slashes, two fingers pour lightning, a palm throws fireballs, and a punch releases a beam. Six waves a night, a boss, skills, gear and permanent upgrades bought with gold, plus a short practice of each move." />
+    <script type="module" crossorigin src="./assets/index-CKPMrc1Y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CIKGuxsj.css">
   </head>
   <body data-screen="title">
     <canvas id="stage" aria-hidden="true"></canvas>
@@ -33,7 +33,9 @@
     </section>
 
     <section id="camp">
-      <header><button id="camp-back" class="small">Back</button><output id="purse" class="gold"></output><div id="nights"><button id="night-less" class="small" aria-label="Easier night">‹</button><b id="night"></b><button id="night-more" class="small" aria-label="Harder night">›</button></div></header>
+      <header><button id="camp-back" class="small">Back</button><output id="purse" class="gold"></output></header>
+      <div id="path" role="group" aria-label="Night"></div>
+      <div id="camp-box" class="next-box"></div>
       <div id="tabs" role="group" aria-label="Gear or upgrades"><button id="tab-gear" class="small">Gear</button><button id="tab-shop" class="small">Upgrades</button></div>
       <div id="worn" role="group" aria-label="What you're wearing"></div>
       <div id="bag"></div>
@@ -44,6 +46,7 @@
       <div id="loading-hand" aria-hidden="true"></div>
       <p id="loading-text" role="status">Allow your camera to start</p>
       <div id="loading-bar" aria-hidden="true"></div>
+      <div id="loading-kit"></div>
       <p class="fine">Prop your phone or laptop up and stand back, so the camera can see both hands.</p>
       <button id="loading-back" class="small">Back</button>
     </section>
@@ -67,6 +70,7 @@
 
     <section id="field">
       <header><span id="hearts" role="img"></span><span id="gold" class="gold"></span><span id="wave"></span><span id="kills"></span></header>
+      <button id="ult" aria-label="Ultimate"><i></i><b></b></button>
       <p id="combo"><b></b><i></i></p>
       <div id="coach"><div id="coach-icon" aria-hidden="true"></div><div role="status"><b id="coach-title"></b><p id="coach-text"></p></div><div id="coach-dots" aria-hidden="true"></div><button id="coach-skip" class="small">Skip</button></div>
       <p id="call" role="status"></p>
@@ -78,6 +82,7 @@
       <video id="replay" playsinline muted loop hidden></video>
       <p id="score"></p>
       <p id="score-note"></p>
+      <div id="next-box" class="next-box"></div>
       <button id="again">Go again</button>
       <button id="to-camp" class="quiet">Gear and upgrades</button>
       <button id="save" class="quiet" hidden>Save fastest cast</button>
